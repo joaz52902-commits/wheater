@@ -1,0 +1,60 @@
+body{
+    min-height: 100vh;
+    margin: 0;
+    background: linear-gradient(#0284c7, #38bdf8);
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: auto auto;
+    text-align: center;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 15px;
+    color: white;
+    gap: 10px;
+}
+
+.header,
+.busqueda,
+.footer{
+    grid-column: span 2;
+
+}
+
+.header{
+}
+
+.busqueda{
+
+}
+
+.clima-actual{
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+}
+
+.clima-proximo{
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 10px;  
+
+}
+
+button {
+    background-color: yellow;
+    color: black;
+    width: 80px;
+    height: 20px;
+    border-radius: 10px;
+}
+
+input{
+    width: 200px;
+    border-radius: 10px;
+    text-align: center;
+    background-color: yellow;
+    color: black;
+}
