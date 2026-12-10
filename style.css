@@ -21,6 +21,12 @@ body{
 
 }
 
+#temperatura,
+#descripcion,
+#ciudad{
+    color: yellow;
+}
+
 .header{
 }
 
@@ -33,6 +39,7 @@ body{
     display: flex;
     flex-direction: column;
     gap: 20px;
+    padding: 10px;
 
 }
 

@@ -1,32 +1,53 @@
+import { requestdata, requestLatitudLongitud, weatherCode } from "./funciones_request.js";
+
+
 const boton = document.querySelector("#boton")
 const entrada = document.querySelector("#entrada")
+boton.addEventListener("click", () => infoLeft(entrada.value))
 
-/* descripcion sera como una grid pero hazla con un ul en el html y le agremas il con un for y le metes los datos asi como haras con los dias */
+/* descripcion sera como una grid pero hazla con un ul en el html y le agregas il con un for y le metes los datos asi como haras con los dias */
 const ciudadAMostrar = document.querySelector("#ciudad")
 const temperaturaAMostrar = document.querySelector("#temperatura")
+const descripcionAMostrar = document.querySelector("#descripcion")
 
-boton.addEventListener("click", () => TemperaturaCiudad(entrada.value))
 
-async function requestLatitudLongitud(city){
-    const respuesta = await fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${city}&count=1&language=es`)
-    const datos = await respuesta.json()
-    return datos
-}
 
-async function requestdata(city){
-    const objeto = await requestLatitudLongitud(city)
-    const lista = objeto.results
-    const diccio = lista[0]
-    const latitude = diccio.latitude
-    const longitude = diccio.longitude
-    const respuesta = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,weather_code&timezone=auto`)
-    const datos = await respuesta.json()
-    return datos
-}
-
-async function TemperaturaCiudad(city) {
-    const objeto = await requestdata(city)
-    const diccio = objeto.current
+/*izq*/
+async function infoLeft(city) {
+    /* temperatura*/
+    const objeto1 = await requestLatitudLongitud(city)
+    const objeto2 = await requestdata(objeto1)
+    const diccio = objeto2.current
     const temperatura = diccio.temperature_2m
-    temperaturaAMostrar.textContent = temperatura
+    temperaturaAMostrar.textContent = `${temperatura} °C`
+
+    /*ciudad*/
+    const resultados = objeto1.results
+    const resultados2 = resultados[0]
+    const ciudad = resultados2.name
+    ciudadAMostrar.textContent = ciudad
+
+    /*descripcion*/
+    descripcionAMostrar.innerHTML = "";
+    const weather = diccio.weather_code
+    const weatherShow = weatherCode(Number(weather))
+    const pais = resultados2.country
+    const habitantes = resultados2.population
+    
+    const elemento1 = document.createElement("li")
+    const elemento2 = document.createElement("li")
+    const elemento3 = document.createElement("li")
+
+    elemento1.textContent = `Condicion: ${weatherShow}`
+    elemento2.textContent = `Pais: ${pais}`
+    elemento3.textContent = `Numero de habitantes: ${habitantes.toLocaleString("es-CL")}`
+
+    descripcionAMostrar.appendChild(elemento1)
+    descripcionAMostrar.appendChild(elemento2)
+    descripcionAMostrar.appendChild(elemento3)
+
+
+
+    
 }
+
