@@ -59,3 +59,18 @@ input{
     background-color: yellow;
     color: black;
 }
+
+#dia-6{
+    grid-column: span 2;
+}
+
+.clima{
+    color: white;
+    grid-column: span 2;
+}
+
+.tarjeta {
+    background: black;
+    border-radius: 12px;
+    padding: 2px;
+}

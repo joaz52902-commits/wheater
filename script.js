@@ -34,7 +34,7 @@ async function infoLeft(city) {
     const weatherShow = weatherCode(Number(weather))
     const pais = resultados2.country
     const habitantes = resultados2.population
-    
+
     const elemento1 = document.createElement("li")
     const elemento2 = document.createElement("li")
     const elemento3 = document.createElement("li")
@@ -48,23 +48,38 @@ async function infoLeft(city) {
     descripcionAMostrar.appendChild(elemento3)
 
     diasAMostrar.innerHTML = ""
+
+
     /*proximos dias*/
     for (let i = 0; i < 7; i += 1) {
         const elemento = document.createElement("div")
+        if (i === 0) {
+            const zero = document.createElement("h2")
+            zero.textContent = "Clima proximos 7 dias"
+            zero.classList.add("clima")
+            diasAMostrar.appendChild(zero)
+        }
+        elemento.classList.add("tarjeta")
+        elemento.id = `dia-${i}`
         const fecha = objeto2.daily.time[i]
+
+        const dia = new Date(fecha + "T00:00")
+        const bonito = dia.toLocaleDateString("es-CL", {
+            weekday: "long",  
+            day: "numeric",  
+        });
         const temperatura2Max = objeto2.daily.temperature_2m_max[i]
         const temperatura2Min = objeto2.daily.temperature_2m_min[i]
         const codigoClima = objeto2.daily.weather_code[i]
-        
-        const one = document.createElement("h2")
-        const two = document.createElement("h2")
-        const three = document.createElement("h2")
-        const four = document.createElement("h2")
 
-        one.textContent = fecha
-        two.textContent = temperatura2Max
-        three.textContent = temperatura2Min
-        four.textContent = codigoClima
+        const one = document.createElement("h4")
+        const two = document.createElement("h4")
+        const three = document.createElement("h4")
+        const four = document.createElement("h4")
+        one.textContent = `Fecha: ${bonito}`
+        two.textContent = `Temperatura maxima: ${temperatura2Max}`
+        three.textContent = `Temperatura minima: ${temperatura2Min}`
+        four.textContent = `Condicion: ${weatherCode(codigoClima)}`
 
         elemento.appendChild(one)
         elemento.appendChild(two)
@@ -74,9 +89,12 @@ async function infoLeft(city) {
         diasAMostrar.appendChild(elemento)
 
 
-}
 
 
-    
+
+    }
+
+
+
 }
 
