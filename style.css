@@ -6,7 +6,7 @@ body{
 
 .grid{
     display: grid;
-    grid-template-columns: auto auto;
+    grid-template-columns: auto auto ;
     text-align: center;
     font-family: Georgia, 'Times New Roman', Times, serif;
     font-size: 15px;
@@ -27,13 +27,6 @@ body{
     color: yellow;
 }
 
-.header{
-}
-
-.busqueda{
-
-}
-
 .clima-actual{
     text-align: left;
     display: flex;
@@ -47,6 +40,7 @@ body{
     display: grid;
     grid-template-columns: auto auto;
     gap: 10px;  
+    color: yellow;
 
 }
 
